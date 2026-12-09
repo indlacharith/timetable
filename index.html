@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TimeTable Pro - Time Table Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">T</div>
+    <div class="brand-name">TimeTable Pro</div>
+    <span class="tag">Time Table Scheduler</span>
+  </div>
+  <div class="top-actions">
+    <span id="statusText" class="status"></span>
+    <button class="btn btn-ghost hidden" id="backBtn">&larr; Setup</button>
+  </div>
+</header>
+
+<main>
+  <!-- ======================= SETUP SCREEN ======================= -->
+  <section id="setupScreen">
+    <div class="hero">
+      <h1>Create Your Timetable</h1>
+      <p>Choose the number of sections, set the timings and add your subjects &amp; faculty.</p>
+    </div>
+
+    <div class="card">
+      <h3>Number of Sections</h3>
+      <div class="pills" id="sectionPills"></div>
+      <div class="section-tags" id="sectionTags"></div>
+    </div>
+
+    <div class="card">
+      <h3>Timings</h3>
+      <div class="timing-grid">
+        <label>Start time<input type="time" id="startTime" value="09:00"></label>
+        <label>End time<input type="time" id="endTime" value="16:00"></label>
+        <label>Periods per day<input type="number" id="periods" min="2" max="12" value="6"></label>
+      </div>
+      <p class="hint" id="timingHint"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Subjects &amp; Faculty</h3>
+        <div class="row-gap">
+          <button class="btn btn-ghost" id="templateBtn">Download Template</button>
+          <button class="btn btn-ghost" id="importBtn">Import Excel</button>
+        </div>
+      </div>
+      <div class="subj-head"><span>Subject</span><span>Faculty</span><span>Priority</span><span></span></div>
+      <div id="subjectRows"></div>
+      <button class="btn btn-outline" id="addSubject">+ Add Subject</button>
+      <p class="hint">Priority decides the periods per week: <b>High</b> gets the most, <b>Medium</b> gets 4, <b>Low</b> gets 2.</p>
+    </div>
+
+    <button class="btn btn-primary btn-big" id="generateBtn">Generate Timetable</button>
+  </section>
+
+  <!-- ====================== TIMETABLE SCREEN ===================== -->
+  <section id="tableScreen" class="hidden">
+    <div class="stats" id="statsBar"></div>
+    <div class="conflicts hidden" id="conflictsBox"></div>
+
+    <div class="toolbar">
+      <div class="tabs" id="sectionTabs"></div>
+      <div class="row-gap">
+        <button class="btn btn-ghost" id="editBtn">Edit</button>
+        <button class="btn btn-ghost" id="fixBtn">Fix Conflicts</button>
+        <button class="btn btn-ghost" id="importBtn2">Import</button>
+        <button class="btn btn-ghost" id="exportBtn">Export</button>
+        <button class="btn btn-primary" id="regenBtn">Regenerate</button>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-wrap"><table class="grid" id="grid"></table></div>
+      <p class="hint hidden" id="editHint">Edit mode: click any period to change its subject.</p>
+    </div>
+
+    <div class="legend" id="legend"></div>
+  </section>
+</main>
+
+<!-- edit modal -->
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Change period</h3>
+    <select id="modalSelect"></select>
+    <div class="row-gap end">
+      <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalOk">Apply</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".xlsx" class="hidden">
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
